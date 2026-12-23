@@ -15,5 +15,7 @@ namespace appDemka.AppData
         public string ImagePath => string.IsNullOrEmpty(Image)
             ? "/Images/picture.png"
             : "/Images/" + Image.Trim();
+        public string QuantityText =>
+        "Количество: " + StockItems.Sum(x => x.Quantity ?? 0);
     }
 }

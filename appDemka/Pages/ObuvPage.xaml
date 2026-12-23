@@ -8,52 +8,44 @@
       d:DesignHeight="450" d:DesignWidth="800"
       Title="Каталог" Background="White">
 
-    <DockPanel Background="White">
-        <StackPanel DockPanel.Dock="Top" HorizontalAlignment="Right">
-            <TextBlock x:Name="TbRole" Margin="10"/>
-            <TextBlock x:Name="TbName" Margin="10"/>
+    <DockPanel >
+        <StackPanel DockPanel.Dock="Top"  Background="#D2F6E7">
+            <TextBlock x:Name="TbRole" Margin="10" HorizontalAlignment="Right"/>
+            <TextBlock x:Name="TbName" Margin="10" HorizontalAlignment="Right"/>
         </StackPanel>
         
         <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal"
             HorizontalAlignment="Center">
-            <Button x:Name="ButtonBack" Content="Назад" Width="120" 
-                Margin="10" Background="#70B2AF" Click="ButtonBack_Click"/>
+            <Button x:Name="BtnBack" Content="Назад" Width="120" 
+                Margin="10" Background="#70B2AF" Click="BtnBack_Click"/>
 
-            <Button  x:Name="ButtonOrders" Content="Заказы" Width="120" 
-                Margin="10" Background="#70B2AF" Click="ButtonOrders_Click" Visibility="Collapsed"/>
+            <Button  x:Name="BtnOrders" Content="Заказы" Width="120" 
+                Margin="10" Background="#70B2AF" Click="BtnOrders_Click" Visibility="Collapsed"/>
 
-            <Button  x:Name="ButtonAdd" Content="Добавить" Width="120" 
-                Margin="10" Background="#70B2AF" Click="ButtonAdd_Click" Visibility="Collapsed"/>
-
-            <Button x:Name="ButtonDelete" Content="Удалить" Width="120" 
-                Margin="10" Background="#70B2AF" Click="ButtonDelete_Click" Visibility="Collapsed"/>
-
-            <Button x:Name="ButtonEdit" Content="Изменить" Width="120" 
-                Margin="10" Background="#70B2AF" Click="ButtonEdit_Click" Visibility="Collapsed"/>
+            <Button  x:Name="BtnBasket" Content="Добавить" Width="120" 
+                Margin="10" Background="#70B2AF" Click="BtnBasket_Click" Visibility="Collapsed"/>
         </StackPanel>
 
-        <ListView x:Name="ListProduct" HorizontalAlignment="Stretch">
+        <ListView x:Name="ListProduct" HorizontalContentAlignment="Stretch">
             <ListView.ItemTemplate>
                 <DataTemplate>
                     <Border BorderBrush="Black" BorderThickness="1" Margin="5" Padding="5">
                         <DockPanel>
                             <Image Source="{Binding ImagePath}" Width="110" Height="80"/>
 
-                        <TextBlock DockPanel.Dock="Right" FontSize="18" VerticalAlignment="Center" 
+                            <TextBlock DockPanel.Dock="Right" FontSize="18" VerticalAlignment="Center" 
                                    Text="{Binding Price, StringFormat={}{0:N2} руб.}"/>
 
-                        <StackPanel Margin="10, 0">
-                            <TextBlock Text="{Binding Name}" FontSize="16"/>
-                            <TextBlock Text="{Binding SubCategories.Categories.CategoryName}"/>
-                            <TextBlock Text="{Binding QuantityText}"/>
-                            <TextBlock Text="{Binding Composition}" FontSize="11"/>
-                        </StackPanel>
+                            <StackPanel Margin="10, 0">
+                                <TextBlock Text="{Binding Name}" FontSize="16"/>
+                                <TextBlock Text="{Binding Subсategories.Categories.CategoryName}"/>
+                                <TextBlock Text="{Binding QuantityText}"/>
+                                <TextBlock Text="{Binding Composition}" FontSize="11"/>
+                            </StackPanel>
                         </DockPanel>
                     </Border>
-                            
                 </DataTemplate>
             </ListView.ItemTemplate>
         </ListView>
-        
     </DockPanel>
 </Page>
