@@ -23,19 +23,23 @@ namespace appDemka.Pages
         public ObuvPage()
         {
             InitializeComponent();
-            LoadData();
+            Load();
+            TbName.Text = LoginPage.CurrentUserName;
+            TbRole.Text = LoginPage.CurrentRoleName;
+            checkRole();
         }
-        void LoadData()
+        void Load()
         {
-            var product = AppConnect.model01.Products.ToList();
-            ListObuv.ItemsSource = product;
+            var list = AppConnect.model01.Products.ToList();
+            ListProduct.ItemsSource = list;
         }
 
         private void ButtonBack_Click(object sender, RoutedEventArgs e)
         {
             AppFrame.MainFrame.Navigate(new LoginPage());
-        }
-        private void checkRole(object sender, RoutedEventArgs e)
+        }       
+        
+        private void checkRole()
         {
             if(LoginPage.CurrentRoleName== "Администратор" || LoginPage.CurrentRoleName == "Менеджер")
                 {
@@ -44,6 +48,23 @@ namespace appDemka.Pages
                     ButtonEdit.Visibility = Visibility.Visible;
                 }
         }
+        
+        private void ButtonAdd_Click(object sender, RoutedEventArgs e)
+        {
+            
+        }
+        private void ButtonDelete_Click(object sender, RoutedEventArgs e)
+        {
 
+        }
+        private void ButtonEdit_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+        
+        private void ButtonOrders_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
     }
 }
